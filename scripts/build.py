@@ -126,12 +126,17 @@ T['ko'] = {
     'repro_r1': '한 번 성공', 'repro_r2': '여러 번 성공',
     'repro_note': '반복 시도 예시 — 재현 가능성을 기준으로 보라',
     'flow_steps': ('사람: 문제·기준', 'AI: 탐색·초안·반복', '사람: 검증·결정'),
+    'closer': '두 가지만',
+    'pres_open': '발표 모드', 'pres_aria': '발표 모드 열기',
+    'prev': '← 이전', 'next': '다음 →', 'auto': '자동 재생', 'pause': '일시 정지',
+    'full': '전체 화면', 'exit': '나가기', 'exit_aria': '발표 모드 나가기',
+    'hints': '← → 이동 · F 전체 화면 · ESC 나가기',
     'calc_lbl': ['① 한 번 20분 아끼기', '② 한 달 아끼기', '③ 시간당 내 몫'],
     'calc_sub': ['60분 → 40분 (검토·수정 포함)', '20분 × 15회 = 5시간', '5시간 × 2만 원 = 10만 원어치 시간'],
     'q_cards': [('첫 번째 질문', '왜 남에게 알려 주나?', '알려 줄 이유가 없다면 이유는 하나 — 강의로 마지막 한 번'),
                 ('두 번째 질문', '다시 해도 같은 돈이 되나?', '한 번 성공(운)과 반복 성공(재현)을 구분')],
     'domain_cards': [('① 문제 선택', '반복되는 불편과 보이지 않는 원인'), ('② 제약', '시간·비용·실패하면 안 되는 조건'),
-                     ('③ 판정 기준', '그럴듯한 답 ≠ 현장에서 쓸 수 있는 답')],
+                     ('③ 판정 기준', '그럴듯한 답 ≠ 쓸 수 있는 답')],
     'margin_lbl': ['2만 원에 사서 3만 원에 판다', '실제 남는 돈'], 'margin_v': ['10,000원', '1,000원'],
     'arr_lbl': ['17일 매출 × 12 = ARR', '실제 17일 매출(역산)'], 'arr_v': ['$1,000,000', '≈ $47,000'],
 }
@@ -229,7 +234,7 @@ def svg_domain(L):
         x = i * 244
         cards += (f'<rect x="{x}" y="0" width="228" height="88" rx="8" fill="var(--fig-bg)" stroke="var(--rule)"/>'
                   f'<text x="{x + 16}" y="30" font-size="17" font-weight="700" fill="var(--accent)">{esc(t)}</text>'
-                  f'<text x="{x + 16}" y="56" font-size="13.5" fill="var(--ink-2)">{esc(d)}</text>')
+                  f'<text x="{x + 16}" y="56" font-size="12.8" fill="var(--ink-2)">{esc(d)}</text>')
     steps = L['flow_steps']
     flow = ''
     for i, s in enumerate(steps):
@@ -392,6 +397,7 @@ def page(L):
   <div class="wrap">
     <span>{esc(L['topbar'])} / {DATE}</span>
     <span class="right">
+      <button class="themebtn presbtn" type="button" data-present aria-label="{esc(L['pres_aria'])}">{esc(L['pres_open'])}</button>
       <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
       <span class="langs">{lang_link('ko','KO')}{lang_link('en','EN')}{lang_link('zh','中文')}{lang_link('ja','日本語')}</span>
     </span>
@@ -429,7 +435,22 @@ def page(L):
   </div>
 </footer>
 
-<script>window.LANG='{lang}';window.ASSET_BASE='{pre}';</script>
+<div id="deck" hidden>
+  <div id="dviewport"><div id="dstage"></div></div>
+  <div id="dhud">
+    <span class="dcount" id="dcounter">1 / 12</span>
+    <span class="dbar"><i id="dprog"></i></span>
+    <button type="button" data-d="prev">{esc(L['prev'])}</button>
+    <button type="button" data-d="next">{esc(L['next'])}</button>
+    <button type="button" data-d="auto">{esc(L['auto'])}</button>
+    <button type="button" data-d="full">{esc(L['full'])}</button>
+    <button type="button" data-d="exit" aria-label="{esc(L['exit_aria'])}">{esc(L['exit'])}</button>
+    <span class="hints">{esc(L['hints'])}</span>
+  </div>
+</div>
+
+<script>window.LANG='{lang}';window.ASSET_BASE='{pre}';window.DECK={{"closer":"{esc(L['closer'])}","auto":"{esc(L['auto'])}","pause":"{esc(L['pause'])}"}};</script>
+<script src="{pre}present.js"></script>
 <script src="{pre}content.js"></script>
 <script src="{pre}transcript.js"></script>
 <script src="{pre}app.js"></script>
